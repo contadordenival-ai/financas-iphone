@@ -1,7 +1,7 @@
 'use strict'
 importScripts('cofre.js')
 // O app destravado fica em app-VERSAO, neste aparelho. Os dados da pessoa nunca passam por aqui.
-const VERSAO='b79bfdee2e99',APP='app-'+VERSAO,CASCA='casca-'+VERSAO
+const VERSAO='682adfac07a8',APP='app-'+VERSAO,CASCA='casca-'+VERSAO
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  await (await caches.open(CASCA)).addAll(["./", "cofre.js", "dg180.png", "dg192.png", "dg512.png", "manifest.webmanifest", "porta.css", "porta.js"].map(u=>new Request(u,{cache:'reload'})))
  // Atualização: com a chave já guardada, destrava a versão nova sem pedir a senha. Se falhar, fica a antiga.
